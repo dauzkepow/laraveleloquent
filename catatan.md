@@ -59,3 +59,68 @@ php artisan config:clear
 php artisan migrate
 
 - buat database di mysql = db_eloquent_relationships
+
+# One to One
+
+- jika data tabel A hanya boleh dimiliki satu data di dalam tabel B (A has one B), dan data tabel B hanya boleh dimiliki oleh data tabel A (B Belongs to A)
+
+- cukup berikan foreign key di table B berupa id yang ada di table A
+  Tabel_A
+  users
+  id int primary keys
+  name string
+  email string
+  password string
+
+Tabel_B
+phones
+id int
+user_id int {foreign key}
+phone int
+
+table users
+id name
+1 Fika Ridaul Maulayya
+2 Rizqi Maulana
+3 Yudi Purwanto
+
+table phones
+id phone user_id
+1 0857852224 2
+2 081200046719 1
+3 089223918038 3
+
+- field user_id di dalam table phone akan menyimpan nilai id dari table users, dengan begitu relasi one-to-one bisa terpenuhi
+
+- Buat Model dan Migration Phone
+  model dan table users tidak perlu buat lagi karena sudah ada bawaan laravel
+
+php artisan make:model Phone -m
+
+- edit file migration phone
+
+- buat migration
+  php artisan migrate
+
+- Buat Relasi One to One Model User dan Phone
+  buka app/Models/User.php
+  edit kode
+
+- Buat kebalikannya atau inverse / Belongs To agar bisa panggil data user melalui data phone
+  buka app/Models/Phone.php
+  ubah kodenya
+
+- Buat Controller User
+  untuk ambil data user melalui Model dan kita parsing atau kirim ke dalam view
+
+    php artisan make:controller UserController
+
+    lalu edit
+
+- Tambah Route
+  routes/web.php
+
+- tampilkan data di view
+  users.blade.php di dalam resource/views
+
+- Uji Coba Pastikan Berhasil!!!
