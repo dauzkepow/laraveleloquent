@@ -43,5 +43,13 @@ class User extends Authenticatable
         return $this->hasOne(Phone::class);
     }
 
+    // Relasi Many to Many
+    public function roles()
+    {
+        // buat relasi belongsToMany ke Model Role
+        // parameter kedua adalah user_role nama table pivote
+        return $this->belongsToMany(Role::class, 'user_role');
+    }
+
 
 }

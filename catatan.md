@@ -178,3 +178,56 @@ edit file migration comment pada function up()
   resources/views/posts.blade.php
 
 - Uji Coba
+
+# Many To Many
+
+- relasi table A bisa memiliki banyak data di dalam table B dan juga sebaliknya
+- harus memiliki satu table lagi = pivot table
+
+Struktur:
+table user
+id name
+1 Daus
+2 Retno
+3 Bisma
+
+table role
+1 super admin
+2 admin
+3 user
+
+tabel user_role (pivot table)
+user_id role_id
+1 1
+1 2
+2 2
+3 1
+3 3
+
+- Buat Model dan Migration Role
+  Model dan Migration User sudah ada tinggal buat untuk Role
+  php artisan make:model Role -m
+
+- edit role migration pada function up()
+
+- Buat Migration User Role tanpa Model
+  untuk pivot table akan berisi relasi ke dalam 2 table
+  php artisan make:migration create_user_role_table
+
+- edit user_role_table migration pada function up()
+
+- jalankan Migration
+  php artisan migrate
+
+- Buat Relasi Many To Many User
+  app\Models\User.php
+
+- Buat Relasi Many To Many Role
+  app\Models\Role.php
+
+- Tampilkan Data Role di Data User
+  pastikan data sudah dimasukkan ke masing masing table
+
+resources/views/users.blade.php
+
+- Uji Coba pastikan kolom Roles dan isinya ada!
