@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('phone');
             $table->timestamps();
 
+            // relasi ke table users
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
